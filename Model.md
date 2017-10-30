@@ -13,7 +13,7 @@ using the classification criteria outlined in [Artificial Intelligence, A Modern
      
 ## Environment
 The elements that make up the environment of the simulation are :- 
-* **Entity**  
+* **Entities**  
 Entities are the most basic units of existence in the simulation. Every entity has :- 
     * x,y co-ordinates : Tracks where in the world the entity exists
     * Sprite : Visual Sprite that is used by the game engine to render it in the virtual world 
