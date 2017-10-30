@@ -24,11 +24,11 @@ Entities are the most basic units of existence in the simulation. Every entity h
     An entity, thus, embodies the most basic form of existence (spatial existence, detectability, and representability) in the simulation. All other elements in the simulation derive from this basic device.   
 
 * **Cells**(derives from Entity)  
-Cells are the basic units of space (and in turns of implementation, processing as well) that makes up the World. The world is composed of a rect-grid of these cells, and any entity inhabiting the world must be within these cells. Each cell has the following elements :-  
+Cells are the basic units of space (and in terms of implementation, processing as well) that makes up the World. The world is composed of a rect-grid of these cells, and any entity inhabiting the world must be within these cells. Each cell has the following elements :-  
     * Entities : A list of all entities currently inhabiting the cell
     * Insert Method : A method to insert any entity passed through it into the cell
     * Remove Method : A method to remove any entity passed through it from the cell
-    * Ping Method : A method to return all entities of a particular type residing in the cell
+    * Ping Method : A method to return all entities, or all entities of a particular type residing in the cell
     * Display Method (overriding Entity's Method) : The display method displays the cell, then calls the display method of all entities it contains
     * Update Method (overriding Entity's Method) : The Update method updates the cell, then calls the update method of all entities it contains
 * **Food**(derives from Entity)  
@@ -50,9 +50,9 @@ they improve vastly over it to cater to their needs. They contain :-
     * Next Option : the next option tracks the next action / option the will be carried out by the player in the upcoming time frame
     * Option Movement : the options contain the various valid moves a player can make. It holds the x and y deltas to be executed to perform a particular motion. Overall, the player can move forward and back along 4 axes in the rect-grid
     * Move Method : the move method repositions the player in the world according to the Next Option choice that has been computed by its Game Theoretic brain
-    * Simulate Game Method (must ideally be called update method): this is the place where the bulk of decision making is being done. Whenever this method is called, the Agent : 
-        1. Polls a 5*5 grid of cells which it is centered in. This represents the vision of the system.
-        2. Builds a Pay Off table by including all players within its "Vision Grid", simulating all possible combinations of moves of all players, evaluating these outcomes (in sometimes heuristic ways) and including these payoffs in the game table. The following list of different contents cells casts some light on how these payoffs are determined. The list represent increasing payoffs and hence, increasing desirability of such cells. 
+    * Simulate Game Method (must ideally be called update method): this is the place where the bulk of decision making is being done. Whenever this method i* Display Method (overriding Entity's Method) : The display method displays the cell, then calls the display method of all entities it contains called, the Agent : 
+        1. Polls a 5*5 grid of cells which it is centered in. This represents the vision of the player
+        2. Builds a Pay Off table by including all players within its "Vision Grid", simulating all possible combinations of moves of all players, evaluating these outcomes (in sometimes heuristic ways) and including these payoffs in the game table. The following list of different kinds of cells casts some light on how these payoffs are determined. The list represents ascending payoffs and hence, increased desirability of such cells. 
             * Cells out of the bounds of the world
             * Cells with other players
             * Cells with a scent. Payoff negatively related to magnitude of scent
